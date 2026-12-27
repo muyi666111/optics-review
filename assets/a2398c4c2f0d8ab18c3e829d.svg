@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="330" viewBox="0 0 650 330" role="img" aria-label="四进制ASK场幅与光功率波形">
+<style>text{font-family:Cambria,Microsoft YaHei;font-size:13px} .grid{stroke:#ddd;stroke-width:1} .axis{stroke:#222;stroke-width:1.1} .wave{fill:none;stroke:#154b78;stroke-width:2}</style>
+<text x="8" y="20">场幅 / A</text><text x="8" y="186">功率 / mW</text>
+<line class="axis" x1="66" y1="116" x2="600" y2="116"/>
+<line class="axis" x1="66" y1="293" x2="600" y2="293"/>
+<line class="grid" x1="66" y1="30" x2="66" y2="146"/>
+<line class="grid" x1="66" y1="198" x2="66" y2="294"/>
+<text x="63" y="314">0</text>
+<line class="grid" x1="151" y1="30" x2="151" y2="146"/>
+<line class="grid" x1="151" y1="198" x2="151" y2="294"/>
+<text x="148" y="314">1</text>
+<line class="grid" x1="236" y1="30" x2="236" y2="146"/>
+<line class="grid" x1="236" y1="198" x2="236" y2="294"/>
+<text x="233" y="314">2</text>
+<line class="grid" x1="321" y1="30" x2="321" y2="146"/>
+<line class="grid" x1="321" y1="198" x2="321" y2="294"/>
+<text x="318" y="314">3</text>
+<line class="grid" x1="406" y1="30" x2="406" y2="146"/>
+<line class="grid" x1="406" y1="198" x2="406" y2="294"/>
+<text x="403" y="314">4</text>
+<line class="grid" x1="491" y1="30" x2="491" y2="146"/>
+<line class="grid" x1="491" y1="198" x2="491" y2="294"/>
+<text x="488" y="314">5</text>
+<line class="grid" x1="576" y1="30" x2="576" y2="146"/>
+<line class="grid" x1="576" y1="198" x2="576" y2="294"/>
+<text x="573" y="314">6</text>
+<text x="42" y="144">-1</text>
+<text x="42" y="120">0</text>
+<text x="42" y="96">1</text>
+<text x="42" y="48">3</text>
+<text x="37" y="297">0</text>
+<text x="37" y="214.2">3.6</text>
+<polyline class="wave" points="66,116 66,44 108.5,44 108.5,116 151,116 151,92 193.5,92 193.5,116 236,116 236,44 278.5,44 278.5,116 321,116 321,140 363.5,140 363.5,116 406,116 406,140 448.5,140 448.5,116 491,116 491,92 533.5,92 533.5,116 576,116"/>
+<polyline class="wave" points="66,293 66,210.2 108.5,210.2 108.5,293 151,293 151,283.8 193.5,283.8 193.5,293 236,293 236,210.2 278.5,210.2 278.5,293 321,293 321,283.8 363.5,283.8 363.5,293 406,293 406,283.8 448.5,283.8 448.5,293 491,293 491,283.8 533.5,283.8 533.5,293 576,293"/>
+<text text-anchor="middle" x="87.25" y="202.2">3.6</text>
+<text text-anchor="middle" x="172.25" y="275.8">0.4</text>
+<text text-anchor="middle" x="257.25" y="202.2">3.6</text>
+<text text-anchor="middle" x="342.25" y="275.8">0.4</text>
+<text text-anchor="middle" x="427.25" y="275.8">0.4</text>
+<text text-anchor="middle" x="512.25" y="275.8">0.4</text>
+<text x="601" y="314">t / Tₛ</text></svg>

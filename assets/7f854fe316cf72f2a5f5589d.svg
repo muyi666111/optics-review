@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 180" width="1120" height="360" role="img" aria-label="矩形脉冲从零至一纳秒，延迟后三点三四至四点三四纳秒">
+<g stroke="#617889" fill="none" stroke-width="1.4"><path d="M36 132H538l-6-4m6 4-6 4 M54 144V18l-4 6m4-6 4 6"></path>
+<path stroke-dasharray="4 4" d="M99 58V26H399.6V58"></path><path d="M106 22l-7 4 7 4 M392.6 22l7 4-7 4"></path></g>
+<path fill="#d7efec" stroke="#097772" stroke-width="2.6" d="M54 132V58H144V132Z"></path>
+<path fill="#ffeed5" stroke="#b86919" stroke-width="2.6" d="M354.6 132V58H444.6V132Z"></path>
+<g font-size="16" font-family="sans-serif" fill="#15354c" text-anchor="middle"><text x="99" y="100">输入</text><text x="400" y="100">输出</text><text x="249" y="19">延迟 3.34 ns</text>
+<text x="54" y="155">0</text><text x="144" y="155">1</text><text x="354.6" y="155">3.34</text><text x="444.6" y="155">4.34</text><text x="503" y="170">时间 / ns</text>
+<text x="25" y="85" transform="rotate(-90 25 85)">相对幅度</text></g></svg>
