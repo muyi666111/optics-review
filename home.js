@@ -12,7 +12,7 @@
   const count=c=>c.chapters.reduce((a,b)=>a+b[2].length,0);
   const stat=(n,t)=>'<span><b>'+n+'</b> '+t+'</span>';
   $('#stats').innerHTML=[stat(courses.length,'门课程'),stat(courses.reduce((a,c)=>a+c.chapters.length,0),'个章节'),stat(courses.reduce((a,c)=>a+count(c),0),'个专题')].join('<i></i>');
-  $('#date').innerHTML=icon('clock')+'讲义更新于 '+courses.map(c=>c.updated).sort().pop().slice(0,10).replaceAll('-','.');
+  $('#date').textContent='讲义更新于 '+courses.map(c=>c.updated).sort().pop().slice(0,10).replaceAll('-','.');
   function seen(c){
     try{
       const item=JSON.parse(localStorage.getItem('optics-review/'+c.id));
@@ -26,13 +26,14 @@
     grid.replaceChildren();
     for (const c of courses){
       const box=node('article','course '+c.id), last=seen(c);
-      box.innerHTML='<a class="cover" href="'+url(c)+'" tabindex="-1" aria-hidden="true"><img alt="" src="'+c.id+'.svg"></a>'+
+      const cover={communication:'发光的光纤束',sensing:'光学平台上的四道光路',integration:'晶圆表面的芯片阵列'};
+      box.innerHTML='<a class="cover" href="'+url(c,last?.anchor)+'" tabindex="-1"><img alt="'+cover[c.id]+'" src="'+c.id+'.jpg"></a>'+
         '<div class="body"><h2><a href="'+url(c)+'">'+c.name+'</a></h2>'+
-        '<div class="meta">'+icon('book')+c.chapters.length+' 章<i></i>'+count(c)+' 个专题</div>'+
-        '<a class="action" href="'+url(c,last?.anchor)+'">'+(last?'继续复习':'开始复习')+icon('arrow')+'</a>'+
+        '<div class="meta">'+c.chapters.length+' 章<i></i>'+count(c)+' 个专题'+
+        '<a class="action" href="'+url(c,last?.anchor)+'">'+(last?'继续复习':'开始复习')+icon('arrow')+'</a></div>'+
         '<div class="tools"><button>'+icon('list')+'章节目录</button>'+
-        '<a href="'+url(c,'practice')+'">'+icon('quiz')+'预测题</a>'+
-        '<a href="'+url(c,c.quick)+'">'+icon('zap')+'考前速查</a></div></div>';
+        '<a href="'+url(c,'practice')+'">预测题</a>'+
+        '<a href="'+url(c,c.quick)+'">考前速查</a></div></div>';
       box.querySelector('button').onclick=()=>toc(c);
       grid.append(box);
     }
@@ -95,6 +96,10 @@
   }
   $('#find').onclick=()=>{open('搜索课程、章节或专题',true);search()};
   $('#history').onclick=historyList;
+  $('#credits').onclick=()=>{
+    open('封面照片来源');
+    results.innerHTML='<div class="sources"><b>光通信与光互连</b><p><a href="https://commons.wikimedia.org/wiki/File:Fiber_optic_illuminated.jpg" target="_blank" rel="noopener">Fiber optic illuminated</a>，Hustvedt 摄，Wikimedia Commons。原图按 <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> 授权，页面按屏幕比例取景。</p><b>光纤传感与测量</b><p>光学平台上的四道光路，取自《第 0 章 绪论》第 20 页。</p><b>光电器件集成技术</b><p>晶圆特写，取自《Ch0 绪论》第 2 页。</p></div>';
+  };
   $('#phone')?.addEventListener('click',()=>{
     open('用手机扫码打开复习室');
     const image=node('img','qr');
