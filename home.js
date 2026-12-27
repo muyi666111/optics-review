@@ -95,6 +95,15 @@
   }
   $('#find').onclick=()=>{open('搜索课程、章节或专题',true);search()};
   $('#history').onclick=historyList;
+  $('#phone')?.addEventListener('click',()=>{
+    open('用手机扫码打开复习室');
+    const image=node('img','qr');
+    image.src='qr.png';
+    image.alt='光电复习室首页二维码';
+    const link=node('a','qr-note','https://muyi666111.github.io/optics-review/');
+    link.href=link.textContent;
+    results.append(image,link);
+  });
   $('#close').onclick=()=>panel.close();
   panel.onclick=e=>{
     const r=panel.getBoundingClientRect();

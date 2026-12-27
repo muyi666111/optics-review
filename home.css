@@ -50,6 +50,12 @@ h2 a:hover{color:var(--hue)}
 footer{margin-top:34px;padding:19px 0 30px;border-top:1px solid var(--thin);justify-content:space-between;color:#687b8d;font-size:13px}
 footer p{gap:7px}
 footer svg{width:16px;height:16px}
+#date{margin-left:auto}
+#phone{margin-left:18px;padding-left:18px;border-left:1px solid #cad4dc;gap:7px;color:var(--green)}
+#phone:hover{text-decoration:underline}
+.qr{display:block;width:min(246px,100%);height:auto;margin:0 auto}
+.qr-note{display:block;color:var(--green);text-align:center;font-size:14px;overflow-wrap:anywhere;padding:0 0 15px}
+@media(max-width:760px){#date{margin-left:0}#phone{display:none}}
 dialog{border:1px solid #e8edf2;color:inherit;padding:0 24px 12px;width:min(560px,92%);border-radius:18px;box-shadow:0 20px 94px #09213633;max-height:85vh;max-height:85dvh;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:#0a223c50;backdrop-filter:blur(4px)}
