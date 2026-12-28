@@ -1,0 +1,245 @@
+/* Shared reading controls. The two sticky toolbars replace their sidebar at 900px. */
+.portal-links {
+  display:flex; align-items:center; justify-content:space-between; gap:4px;
+  margin:0 0 8px 2px; min-width:0; flex:none;
+}
+.portal-links a.portal-home {align-self:center; margin:0; white-space:nowrap}
+button.theme-switch, #bar .actions .theme-switch {
+  display:inline-flex; gap:6px; align-items:center; justify-content:center; flex:none;
+  font:500 13px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  padding:0 4px; min-height:32px; border:none; border-radius:6px; white-space:nowrap;
+  background:transparent; color:#35565b; cursor:pointer; touch-action:manipulation;
+}
+button.theme-switch svg {display:block;width:18px;height:18px;flex:none;pointer-events:none}
+[data-book=index] button.theme-switch {min-height:44px;font-size:15px;color:inherit;gap:8px;padding:0}
+[data-book=index] button.theme-switch svg {width:20px;height:20px}
+button.theme-switch:focus-visible {outline:2px solid #198677;outline-offset:2px}
+.theme-switch .to-day, button.theme-switch .theme-sun,
+[data-theme=dark] button.theme-switch :is(.theme-moon,.to-night) {display:none}
+[data-theme=dark] button.theme-switch .theme-sun {display:block}
+:where([data-theme=dark]) .theme-switch .to-day {display:inline}
+@media (hover:hover) {
+  .portal-links button.theme-switch:hover, #bar .actions button.theme-switch:hover,
+  .mobile button.theme-switch:hover {background:#e6f2ee;color:#00675f}
+  [data-book=index] button.theme-switch:hover {color:var(--green)}
+}
+@media (min-width:901px) {
+  #bar .actions button.theme-switch {display:none}
+}
+@media (max-width:900px) {
+  #rail .portal-links .theme-switch {display:none}
+  .mobile b {margin-inline:auto}
+  .mobile button.theme-switch, #bar .actions button.theme-switch {
+    width:40px; height:42px; padding:0; margin-left:4px;
+  }
+  #bar .actions button.theme-switch {order:10; margin-left:0}
+  #bar .actions button.theme-switch span, .mobile button.theme-switch span {display:none}
+  .mobile button.theme-switch svg, #bar .actions button.theme-switch svg {width:20px;height:20px}
+  #bar #crumb {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+  #bar #menu, #bar .actions {flex:none}
+}
+@media (max-width:940px) {
+  [data-book=integration] .portal-links {margin:0 2px 5px}
+}
+@media (max-width:820px) {
+  [data-book=index] button.theme-switch {width:40px}
+  [data-book=index] button.theme-switch span {display:none}
+}
+@media (max-width:730px) {
+  [data-book=index] .line {gap:5px}
+  [data-book=index] button.theme-switch svg {width:22px;height:22px}
+  [data-book=index] .line button {width:42px;min-height:44px}
+}
+@media (max-width:370px) {
+  .mobile b {font-size:13px}
+  .mobile button.theme-switch,#bar .actions button.theme-switch {width:32px}
+  .mobile button:not(.theme-switch) {padding-inline:6px}
+  [data-book=index] .line {gap:2px}
+  [data-book=index] .line .brand {font-size:16px;gap:5px}
+}
+@media print {
+  .theme-switch, .portal-links, #bar .actions .theme-switch {display:none!important}
+}
+
+/* Limit every palette change to the screen. The handouts keep their original print rules. */
+@media screen {
+  html[data-theme=dark] {
+    color-scheme:dark;
+    --night-page:#111618; --night-paper:#1a2124; --night-inset:#222c30;
+    --night-control:#253135; --night-border:#39474c; --night-muted:#aebfc3;
+    --night-text:#d6e0e2; --night-bright:#ecf2f2; --night-link:#79d6c3;
+    --night-hover:#a6f2dc; --night-wash:#1e3b38; --night-active:#286a60;
+    --night-red:#ffaaa8; --night-red-bg:#45282c;
+    --night-orange:#ffcb8c; --night-orange-bg:#403122;
+    --night-green:#8cdcbc; --night-green-bg:#1c3931;
+    --night-blue:#accff3; --night-blue-bg:#202f3d;
+    --ink:var(--night-bright); --text:var(--night-text); --dark:var(--night-hover);
+    --muted:var(--night-muted); --mute:var(--night-muted); --sub:var(--night-muted);
+    --teal:var(--night-link); --brand:var(--night-link); --jade:var(--night-link);
+    --tint:var(--night-wash); --wash:var(--night-wash); --green:var(--night-link);
+    --page:var(--night-page); --bg:var(--night-page); --paper:var(--night-paper);
+    --card:var(--night-paper); --edge:var(--night-border); --line:var(--night-border);
+    --dim:var(--night-muted); --thin:var(--night-border); --shadow:none;
+    color:var(--night-text); background:var(--night-page);
+  }
+  [data-theme=dark] body {color:var(--night-text);background:var(--night-page)}
+  [data-theme=dark] :is(h1,h2,h3) {color:var(--night-bright)}
+  [data-theme=dark] ::selection {color:#f4fafa;background:#17605b}
+  [data-theme=dark] .portal-links a.portal-home {color:var(--night-link)!important}
+  [data-theme=dark] button.theme-switch,
+  [data-theme=dark] #bar .actions button.theme-switch {color:var(--night-text)}
+  [data-theme=dark] button.theme-switch:focus-visible {outline-color:var(--night-link)}
+  [data-theme=dark] :is(.portal-links,.mobile) button.theme-switch:hover,
+  [data-theme=dark] #bar .actions button.theme-switch:hover {color:var(--night-hover);background:var(--night-wash)}
+  [data-theme=dark] :is(input:not([type=checkbox],[type=range],[type=radio]),select,textarea,kbd) {
+    background:var(--night-inset);color:var(--night-bright);border-color:var(--night-border)
+  }
+  [data-theme=dark] input::placeholder {color:var(--night-muted);opacity:1}
+  [data-theme=dark] dialog {color:var(--night-text);background:var(--night-paper);border-color:var(--night-border)}
+  [data-theme=dark] dialog::backdrop {background:rgb(3 8 11 / 72%)}
+  [data-theme=dark] :is(#glass,#stage,.view) {background:#101517}
+  [data-theme=dark] :is(#rail,.mobile,.topline) {background:var(--night-paper);border-color:var(--night-border)}
+  [data-theme=dark] :is(#rail nav a,#rail .railScroll>a,nav a) {color:var(--night-text)}
+  [data-theme=dark] :is(#rail nav a,#rail .railScroll>a,nav a):is(:hover,.active) {background:var(--night-wash);color:var(--night-link)}
+  [data-theme=dark] .railScroll {scrollbar-color:var(--night-border) transparent}
+  [data-theme=dark] progress {background:var(--night-border)}
+  [data-theme=dark] progress::-webkit-progress-bar {background:var(--night-border)}
+  [data-theme=dark] progress::-webkit-progress-value {background:#56bca6}
+  [data-theme=dark] th {background:#233735;color:var(--night-hover);border-color:var(--night-border)}
+  [data-theme=dark] :is(td,td+td,th+th,th+td,.tablebox) {border-color:var(--night-border)}
+  [data-theme=dark] :is(.zoom,.thumb,button.zoom) {background:var(--night-inset);border-color:var(--night-border)}
+  [data-theme=dark] main :is(.zoom,.thumb) img {filter:brightness(.85)}
+  [data-theme=dark] main :is(.zoom,.thumb):hover img {filter:none}
+  [data-theme=dark] main svg[role=img] {background:#e8eded;color:#15303b}
+  [data-theme=dark] :is(.katex,.katex-display) {color:inherit}
+  [data-theme=dark] :is(.eq,.formula,.scroll) {scrollbar-color:#576f72 transparent}
+
+  /* Course shelf, search, chapter list, and recent reading. */
+  [data-theme=dark][data-book=index] {background:#14191b}
+  [data-theme=dark][data-book=index] body {background:transparent}
+  [data-theme=dark][data-book=index] :is(.tools,#history,#find,.brand) {color:var(--night-text);border-color:var(--night-border)}
+  [data-theme=dark][data-book=index] :is(#history,#find,.brand,.action,.tools a,.tools button,h2 a):hover {color:var(--night-hover)}
+  [data-theme=dark][data-book=index] :is(#find,.meta,#stats,footer) {color:var(--night-muted)}
+  [data-theme=dark][data-book=index] .cover {background:var(--night-inset)}
+  [data-theme=dark][data-book=index] #close {background:var(--night-control)}
+  [data-theme=dark][data-book=index] #close:hover {background:var(--night-border)}
+  [data-theme=dark][data-book=index] #searchbar {border-color:var(--night-border);color:var(--night-muted)}
+  [data-theme=dark][data-book=index] #searchbar:focus-within {border-color:var(--night-link)}
+  [data-theme=dark][data-book=index] #searchbar input {background:transparent}
+  [data-theme=dark][data-book=index] .row {border-color:var(--night-border)}
+
+  /* Optical communications. */
+  [data-theme=dark][data-book=communication] :is(button,select,.tools a,.jump a,.end a) {
+    color:var(--night-link);background-color:var(--night-control);border-color:var(--night-border)
+  }
+  [data-theme=dark][data-book=communication] :is(button,.tools a,.jump a,.end a):hover,
+  [data-theme=dark][data-book=communication] button[aria-pressed=true] {
+    background:var(--night-wash);color:var(--night-hover);border-color:#538e83
+  }
+  [data-theme=dark][data-book=communication] .theme-switch:not(:hover),
+  [data-theme=dark][data-book=communication] .src:not(:hover) {background:transparent}
+  [data-theme=dark][data-book=communication] .find {color:var(--night-muted);background:var(--night-inset)}
+  [data-theme=dark][data-book=communication] .find kbd {background:var(--night-paper)}
+  [data-theme=dark][data-book=communication] :is(.paper,.road,.worked .solution,.shortq .solution,.lab,.solution table,.solution .formula.block) {
+    background:var(--night-paper);border-color:var(--night-border)
+  }
+  [data-theme=dark][data-book=communication] :is(.lead,.advice,.legend,.why,.exam,.keywords,.overflowNote,figcaption b) {color:var(--night-text)}
+  [data-theme=dark][data-book=communication] :is(.exam,.toc,.origin,.code,.answer,.receiver,.chapterTools .toc,.originset[open]>.origin,.topic>figure,.solution>figure,.question>figure,.resultstrip>div,pre) {
+    background:var(--night-inset);border-color:var(--night-border)
+  }
+  [data-theme=dark][data-book=communication] .exam:hover {border-color:var(--night-link)}
+  [data-theme=dark][data-book=communication] :is(.why,.axis,.road a) {border-color:var(--night-border)}
+  [data-theme=dark][data-book=communication] :is(.focus,.slots strong,#fold,.sheetnav .src) {background:var(--night-wash);color:var(--night-text)}
+  [data-theme=dark][data-book=communication] :is(.focus b,.gateText,#fold) {color:var(--night-link)}
+  [data-theme=dark][data-book=communication] #fold:disabled {background:var(--night-inset);color:var(--night-muted)}
+  [data-theme=dark][data-book=communication] :is(.tip,.tip b) {color:var(--night-orange);background:var(--night-orange-bg)}
+  [data-theme=dark][data-book=communication] .l1 {--wash:var(--night-red-bg);--color:var(--night-red)}
+  [data-theme=dark][data-book=communication] .l2 {--wash:var(--night-orange-bg);--color:var(--night-orange)}
+  [data-theme=dark][data-book=communication] .l3 {--wash:var(--night-green-bg);--color:var(--night-green)}
+  [data-theme=dark][data-book=communication] .l4 {--wash:#2a343e;--color:#c1cddd}
+  [data-theme=dark][data-book=communication] .levels button {background:var(--wash);color:var(--night-text)}
+  [data-theme=dark][data-book=communication] .levels button:is(:hover,[aria-pressed=true]) {border-color:var(--color)}
+  [data-theme=dark][data-book=communication] :is(#guide>.jump>.src,#mock[aria-pressed=true],.end a:first-child,.openSummary,#guide .jump .openSummary) {
+    color:#f3fffa;background:var(--night-active);border-color:#438b80
+  }
+  [data-theme=dark][data-book=communication] tr:nth-child(even) td {background:#1e292c}
+  [data-theme=dark][data-book=communication] #sheet table td {background:var(--night-paper)}
+  [data-theme=dark][data-book=communication] :is(#sheet table td:first-child,.scroll.scannable td:first-child) {background:#233735;color:var(--night-hover)}
+  [data-theme=dark][data-book=communication] .scroll.scannable td[data-title]::before {color:var(--night-link)}
+  [data-theme=dark][data-book=communication] .formula {color:var(--night-bright)}
+  [data-theme=dark][data-book=communication] .formula.block {background:var(--night-inset);box-shadow:inset 3px 0 #4a8f88}
+  [data-theme=dark][data-book=communication] .formula:hover {background:var(--night-wash)}
+  [data-theme=dark][data-book=communication] :is(.worked,.shortq) {background:var(--night-blue-bg);border-left-color:#6793b2}
+  [data-theme=dark][data-book=communication] .worked .metaline {color:var(--night-blue)}
+  [data-theme=dark][data-book=communication] .axis {background:repeating-linear-gradient(0deg,transparent,transparent calc(25% - 1px),#3e5153 calc(25% - 1px),#3e5153 25%)}
+  [data-theme=dark][data-book=communication] .axis i::before {background:#37786e}
+  [data-theme=dark][data-book=communication] .axis u {border-color:#ffb46d}
+  [data-theme=dark][data-book=communication] .slots .bad {color:var(--night-red);background:var(--night-red-bg)}
+  [data-theme=dark][data-book=communication] .relative>div {background:var(--night-border)}
+
+  /* Fiber sensing and measurement. */
+  [data-theme=dark][data-book=sensing] :is(.finder,kbd,.chapter .minor,.tip,.topic .tip) {background:var(--night-inset)}
+  [data-theme=dark][data-book=sensing] :is(.tools button,.actions button,#menu,.railfoot,.exam,.topic .tip,.reason,.jtop,#overview .route p) {color:var(--night-text)}
+  [data-theme=dark][data-book=sensing] :is(.no,.navlabel,.finder) {color:var(--night-muted)}
+  [data-theme=dark][data-book=sensing] :is(.actions button:hover,.actions .picked,.tools button:hover,.entry em,.eq:hover) {background:var(--night-wash);color:var(--night-link)}
+  [data-theme=dark][data-book=sensing] :is(.entry,.grade,.route,.topic,.question,.sheet,.chhead,.qbar,.chapter) {background:var(--night-paper)}
+  [data-theme=dark][data-book=sensing] .chapter .chhead {background:linear-gradient(#1b302f,var(--night-paper))}
+  [data-theme=dark][data-book=sensing] :is(.chapter .topic,.related,.related .followup,kbd) {border-color:var(--night-border)}
+  [data-theme=dark][data-book=sensing] :is(.row button,.row a,.btn,.primary,.outline,.gallerybar button,.choices button) {background:var(--night-control);color:var(--night-link)}
+  [data-theme=dark][data-book=sensing] :is(.row .primary,.primary,.row button[aria-pressed=true],.choices .chosen,.row .chosen,#endpanel .primary,#backtop,.thumb:hover .ic) {
+    background:var(--night-active);color:#f4fffc;border-color:#509286
+  }
+  [data-theme=dark][data-book=sensing] :is(.row button,.row a,.btn,.choices button,.gallerybar button):hover:not(:disabled) {
+    color:var(--night-hover);background:var(--night-wash);border-color:#538e83
+  }
+  [data-theme=dark][data-book=sensing] .hero .primary {color:#113d35;background:#a9e7d7}
+  [data-theme=dark][data-book=sensing] .row .outline {color:white;background:#123d43}
+  [data-theme=dark][data-book=sensing] .exam b {color:var(--night-orange)}
+  [data-theme=dark][data-book=sensing] .A {--bg:var(--night-red-bg);--g:var(--night-red)}
+  [data-theme=dark][data-book=sensing] .B {--bg:var(--night-orange-bg);--g:var(--night-orange)}
+  [data-theme=dark][data-book=sensing] .C {--bg:var(--night-green-bg);--g:var(--night-green)}
+  [data-theme=dark][data-book=sensing] .D {--bg:#2a343e;--g:#c1cddd}
+  [data-theme=dark][data-book=sensing] .grade.chosen {background:var(--bg)}
+  [data-theme=dark][data-book=sensing] .evidence {color:var(--night-text);background:var(--night-wash)}
+  [data-theme=dark][data-book=sensing] :is(.lead,.chhead p.focus,td:first-child) {color:var(--night-hover)}
+  [data-theme=dark][data-book=sensing] .blockeq {color:var(--night-bright);background:var(--night-inset)}
+  [data-theme=dark][data-book=sensing] :is(#search,select,textarea) {background:var(--night-inset);border-color:var(--night-border);color:var(--night-bright)}
+  [data-theme=dark][data-book=sensing] .opts i {background:var(--night-border);color:var(--night-text)}
+  [data-theme=dark][data-book=sensing] .opts .selected {background:var(--night-wash)}
+  [data-theme=dark][data-book=sensing] .opts .right {background:var(--night-green-bg)}
+  [data-theme=dark][data-book=sensing] .opts .wrong {background:var(--night-red-bg)}
+  [data-theme=dark][data-book=sensing] .opts :is(.right,.selected) i {background:#146f5f;color:white}
+  [data-theme=dark][data-book=sensing] .opts .wrong i {background:#a93239;color:white}
+  [data-theme=dark][data-book=sensing] :is(.solution .warn,.warn b) {background:var(--night-orange-bg);color:var(--night-orange)}
+  [data-theme=dark][data-book=sensing] :is(a,button,.link):hover:not(:disabled) {color:var(--night-hover)}
+  [data-theme=dark][data-book=sensing] #hits button {color:var(--night-text)}
+
+  /* Optoelectronic device integration. */
+  [data-theme=dark][data-book=integration] :is(aside,.guide,.chapter,.section) {background:var(--night-paper)}
+  [data-theme=dark][data-book=integration] :is(.find,select,.legend button,.shortRun a,.practicebar button.printone,.outlineprint) {
+    background:var(--night-control);border-color:var(--night-border);color:var(--night-text)
+  }
+  [data-theme=dark][data-book=integration] :is(a,summary,button):hover {color:var(--night-hover)}
+  [data-theme=dark][data-book=integration] :is(.route>div,.original,.answer,.routes a,.shortRun,.process,.stage,.stage>div,.shortlist a,.example>.answer,.sol .eq,.sol .tablebox) {background:var(--night-inset)}
+  [data-theme=dark][data-book=integration] :is(.legend button.on,.legend button:hover,.qjump a,.why,.recall:hover) {background:var(--night-wash)}
+  [data-theme=dark][data-book=integration] .S.lvl {background:var(--night-red-bg);color:var(--night-red)}
+  [data-theme=dark][data-book=integration] .A.lvl {background:var(--night-orange-bg);color:var(--night-orange)}
+  [data-theme=dark][data-book=integration] .B.lvl {background:var(--night-green-bg);color:var(--night-green)}
+  [data-theme=dark][data-book=integration] .C.lvl {background:#2a343e;color:#c1cddd}
+  [data-theme=dark][data-book=integration] :is(.routes span,.why,.start>b,figcaption) {color:var(--night-text)}
+  [data-theme=dark][data-book=integration] :is(.meta,#picture button:disabled) {color:var(--night-muted)}
+  [data-theme=dark][data-book=integration] .routes a:nth-child(2) {background:var(--night-orange-bg)}
+  [data-theme=dark][data-book=integration] :is(.routes a:nth-child(3),.example) {background:var(--night-blue-bg)}
+  [data-theme=dark][data-book=integration] :is(.tip,.tip b,.tip strong) {background:var(--night-orange-bg);color:var(--night-orange)}
+  [data-theme=dark][data-book=integration] .eq {background:var(--night-inset);color:var(--night-bright)}
+  [data-theme=dark][data-book=integration] tr:nth-child(odd)>td {background:#1e292c}
+  [data-theme=dark][data-book=integration] .tablebox:has(th:nth-child(3))::before {background:var(--night-inset)}
+  [data-theme=dark][data-book=integration] :is(.qnum,#kinds button[aria-pressed=true]) {background:#41555f;border-color:#536b78;color:#fff}
+  [data-theme=dark][data-book=integration] .question:has(input:checked) .qnum {background:var(--night-active)}
+  [data-theme=dark][data-book=integration] :is(.revisit,.process,.stage,#imageMode,.secHead .code,.recall,#kinds button) {border-color:var(--night-border)}
+  [data-theme=dark][data-book=integration] .exhead b {color:var(--night-blue)}
+  [data-theme=dark][data-book=integration] .practicebar button {border-color:#538e83}
+}
+@media screen and (min-width:941px) {
+  [data-theme=dark][data-book=integration] aside {background:transparent}
+}
