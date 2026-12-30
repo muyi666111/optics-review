@@ -243,3 +243,89 @@ button.theme-switch:focus-visible {outline:2px solid #198677;outline-offset:2px}
 @media screen and (min-width:941px) {
   [data-theme=dark][data-book=integration] aside {background:transparent}
 }
+
+@media screen {
+  [data-theme=dark][data-book=communication] :is(.guideInfo,.pathways a span,.insight figcaption,#contextTip,#symdefs>p) {
+    color:var(--night-muted);
+  }
+  [data-theme=dark][data-book=communication] :is(.lessonGroup .bite>h3,.lessonGroup .bite h4,.lessonGroup .bite .metaline span) {
+    color:var(--night-bright);
+  }
+  [data-theme=dark][data-book=communication] :is(.switchView,.lessonGroup .bite .tryNow,.readEq,#formulaView,#symbol .tools) {
+    background:var(--night-inset);
+  }
+  [data-theme=dark][data-book=communication] .lessonGroup .bite .tryNow .solution {
+    background:var(--night-paper);
+  }
+  [data-theme=dark][data-book=communication] :is(.lessonGroup .bite .tryNow summary,.pathways a b,.minihead span,.defline b,.readEq>b,#symdefs>div>span:first-child) {
+    color:var(--night-link);
+  }
+  [data-theme=dark][data-book=communication] :is(.pathways,.pathways a:nth-child(n+3),.lessonGroup .bite .defline) {
+    border-color:var(--night-border);
+  }
+  [data-theme=dark][data-book=communication] :is(.pathways a small,#rail nav .coreMenu a span) {color:var(--night-muted)}
+  [data-theme=dark][data-book=communication] :is(.pathways a:hover,.formula:not(.block):hover,.formula:focus-visible,.formula.block:hover) {
+    background:var(--night-wash);
+  }
+  [data-theme=dark][data-book=communication] .switchView button[aria-pressed=true] {
+    background:var(--night-active);color:white;
+  }
+  [data-theme=dark][data-book=communication] .lessonGroup .bite .readEq p {color:var(--night-text)}
+  [data-theme=dark][data-book=communication] .readEq .explain {color:var(--night-link);background:var(--night-control);border-color:var(--night-border)}
+  [data-theme=dark][data-book=communication] :is(.minihead em,.lessonGroup .bite .remember) {
+    color:var(--night-orange);background:var(--night-orange-bg);
+  }
+  [data-theme=dark][data-book=communication] .hotnote {color:var(--night-orange)}
+
+  [data-theme=dark][data-book=sensing] .opts button {
+    color:var(--night-bright);background:var(--night-inset);
+  }
+  [data-theme=dark][data-book=sensing] .opts button.selected {background:var(--night-wash)}
+  [data-theme=dark][data-book=sensing] .opts button.right {background:var(--night-green-bg)}
+  [data-theme=dark][data-book=sensing] .opts button.wrong {background:var(--night-red-bg)}
+
+  [data-theme=dark][data-book=integration] :is(.portal21,.focus21,.quick21,.paperNote,.sheetfilters button,.practicebar .blank21,.pview,.archive,.lessonTop,.footEar) {
+    color:var(--night-text);background:var(--night-inset);border-color:var(--night-border);
+  }
+  [data-theme=dark][data-book=integration] :is(.sheetfilters button[aria-pressed=true],.lessonTop header button,#fromHere) {
+    color:white;background:var(--night-active);border-color:#538e83;
+  }
+  [data-theme=dark][data-book=integration] :is(.cue,.speech.at,.recMatch:hover,.recMatch:focus-visible) {
+    color:var(--night-link);background:var(--night-wash);
+  }
+  [data-theme=dark][data-book=integration] :is(.pmeta,.source21,.noaudio,.archive summary) {color:var(--night-muted)}
+  [data-theme=dark][data-book=integration] :is(.drills a,.oldrefs b,.oldrefs a) {color:var(--night-orange)}
+  [data-theme=dark][data-book=integration] .speech {color:var(--night-text)}
+  [data-theme=dark][data-book=integration] .transNotes {color:var(--night-orange);background:var(--night-orange-bg)}
+  [data-theme=dark][data-book=integration] :is(.earnav select,.earsearch input) {
+    color:var(--night-bright);background:var(--night-control);border-color:var(--night-border);
+  }
+
+  main :is(.zoom,.thumb,.figure-target), dialog :is(#big,.view img,.figure-stage img) {cursor:zoom-in;touch-action:manipulation}
+  dialog :is(#glass.full,#stage.large,.view.large,.figure-full) img {cursor:zoom-out}
+  [data-theme=dark] main :is(.zoom,.thumb) img {filter:brightness(.94)}
+  .figure-target:focus-visible {outline:2px solid #288878;outline-offset:2px}
+  dialog.figure-overlay {
+    width:min(960px,95vw);max-width:95vw;max-height:94vh;max-height:94dvh;
+    padding:0;border:1px solid #8d9e9e;overflow:hidden;
+  }
+  dialog.figure-overlay[open] {display:flex;flex-direction:column}
+  .figure-toolbar {
+    display:flex;gap:8px;align-items:center;padding:8px 12px;flex:none;
+    border-bottom:1px solid #8d9e9e;
+  }
+  .figure-toolbar b {
+    flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .figure-toolbar button {padding:6px 9px;min-height:42px;white-space:nowrap}
+  .figure-stage {overflow:auto;min-height:0;overscroll-behavior:contain}
+  .figure-stage img {display:block;margin:auto;max-width:100%;max-height:78vh;max-height:78dvh;object-fit:contain}
+  .figure-full img {width:var(--figure-full-width,auto);max-width:none;max-height:none}
+  button.figure-retry {
+    display:block;margin:6px auto;padding:8px 14px;min-height:42px;
+    border:1px solid currentColor;border-radius:6px;
+  }
+}
+@media print {
+  dialog.figure-overlay, button.figure-retry {display:none!important}
+}
