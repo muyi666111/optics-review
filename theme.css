@@ -283,6 +283,27 @@ button.theme-switch:focus-visible {outline:2px solid #198677;outline-offset:2px}
   [data-theme=dark][data-book=sensing] .opts button.selected {background:var(--night-wash)}
   [data-theme=dark][data-book=sensing] .opts button.right {background:var(--night-green-bg)}
   [data-theme=dark][data-book=sensing] .opts button.wrong {background:var(--night-red-bg)}
+  [data-theme=dark][data-book=sensing] :is(.case,.trialq,#testBar,#caseIndex .dtitle) {
+    color:var(--night-text);background:var(--night-paper);border-color:var(--night-border);
+  }
+  [data-theme=dark][data-book=sensing] :is(.keyline a,#testChapter,.newopts button) {
+    color:var(--night-bright);background:var(--night-inset);border-color:var(--night-border);
+  }
+  [data-theme=dark][data-book=sensing] .newopts button i {
+    color:var(--night-text);border-color:var(--night-border);
+  }
+  [data-theme=dark][data-book=sensing] .newopts button[aria-pressed=true] {
+    background:var(--night-blue-bg);border-color:#5493bc;
+  }
+  [data-theme=dark][data-book=sensing] .marked .newopts .iscorrect {
+    background:var(--night-green-bg);border-color:#3b9c79;
+  }
+  [data-theme=dark][data-book=sensing] .marked .newopts .distractor[aria-pressed=true] {
+    background:var(--night-red-bg);border-color:#dc845d;
+  }
+  [data-theme=dark][data-book=sensing] .newopts button:is([aria-pressed=true],.marked .iscorrect) i {color:white}
+  [data-theme=dark][data-book=sensing] #missLinks a {background:var(--night-red-bg);color:var(--night-red)}
+  [data-theme=dark][data-book=sensing] .needswork {color:var(--night-orange)}
 
   [data-theme=dark][data-book=integration] :is(.portal21,.focus21,.quick21,.paperNote,.sheetfilters button,.practicebar .blank21,.pview,.archive,.lessonTop,.footEar) {
     color:var(--night-text);background:var(--night-inset);border-color:var(--night-border);

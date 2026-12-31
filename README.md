@@ -5,7 +5,7 @@
 | 课程 | 讲义 | 练习 | 考前复习 |
 | --- | --- | --- | --- |
 | 光通信与光互连 | [复习指南](https://muyi666111.github.io/optics-review/communication.html) | [预测题](https://muyi666111.github.io/optics-review/communication.html#practice) | [提纲与公式](https://muyi666111.github.io/optics-review/communication.html#quick) |
-| 光纤传感与测量 | [简明版](https://muyi666111.github.io/optics-review/sensing.html) | [预测题](https://muyi666111.github.io/optics-review/sensing.html#practice) | [速查](https://muyi666111.github.io/optics-review/sensing.html#quick) |
+| 光纤传感与测量 | [小测与自测版](https://muyi666111.github.io/optics-review/sensing.html) | [预测题](https://muyi666111.github.io/optics-review/sensing.html#practice) · [全课自测](https://muyi666111.github.io/optics-review/sensing.html#trial) | [速查](https://muyi666111.github.io/optics-review/sensing.html#quick) |
 | 光电器件集成技术 | [复习讲义](https://muyi666111.github.io/optics-review/integration.html) | [预测题](https://muyi666111.github.io/optics-review/integration.html#practice) | [提纲](https://muyi666111.github.io/optics-review/integration.html#outline) |
 
 在首页按 `/` 搜索课程、章节或专题。复习记录和练习进度保存在当前浏览器。
